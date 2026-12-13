@@ -11,6 +11,7 @@ license = {text = "MIT"}
 
 [project.scripts]
 bandos-integra-parse = "integra_probe.cli:main"
+bandos-sim = "bandos_sim.cli:main"
 
 [tool.setuptools.packages.find]
-include = ["integra_probe*"]
+include = ["integra_probe*", "bandos_sim*"]
