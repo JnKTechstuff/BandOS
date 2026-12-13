@@ -26,8 +26,8 @@ The name combines *bandos*—abandoned buildings—with radio bands.
 - App settings backup and restore
 - Read-only USB report export and offline identity capture parsing
 
-The app is written in Rust. Download the build for your operating system from
-[GitHub Actions](https://github.com/JnKTechstuff/BandOS/actions/workflows/build-simulator.yml),
+The app is written in Rust. Download the latest preview for your operating
+system from the [BandOS releases](https://github.com/JnKTechstuff/BandOS/releases),
 or run it from source with `cargo run --manifest-path app/Cargo.toml`.
 See the [plugin publishing guide](docs/plugin-publishing.md) to list a plugin.
 
