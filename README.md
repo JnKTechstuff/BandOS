@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="assets/bandos-logo.svg" alt="BandOS logo" width="560">
+
 # BandOS
 
 ### An open runtime for more capable FPV goggles
