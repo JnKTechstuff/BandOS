@@ -2,9 +2,27 @@
   "device": {
     "model_code": "ZV902",
     "identity": "E3T ZV902 COMPARISON",
-    "firmware": "comparison",
+    "firmware": "simulated-01.00.1400",
     "connected": true,
-    "virtual_flight": false
+    "virtual_flight": false,
+    "status": "simulated reference"
   },
-  "capabilities": ["display.receiver", "service.adb.comparison"]
+  "radio": {
+    "mode": "digital",
+    "band": "5.8GHz",
+    "channel": 1,
+    "signal": -50,
+    "source": "simulated"
+  },
+  "display": {
+    "width": 1920,
+    "height": 1080,
+    "refresh_hz": 60,
+    "last_frame_bytes": 0,
+    "path": "receiver reference"
+  },
+  "telemetry": {
+    "battery_percent": 82,
+    "temperature_c": 28.0
+  }
 }

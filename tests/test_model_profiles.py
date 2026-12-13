@@ -16,3 +16,4 @@ class ModelProfileTests(unittest.TestCase):
 
     def test_unknown_model_is_not_guessed(self):
         self.assertIsNone(profile_for_identity("E3T ZV999"))
+        self.assertIsNone(profile_for_identity("E3T ZV9020"))

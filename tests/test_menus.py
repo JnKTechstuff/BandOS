@@ -1,8 +1,10 @@
 import unittest
+from pathlib import Path
 
 from bandos_sim.control import SimulatorService
 from bandos_sim.core import Simulator
 from bandos_sim.plugin_api import PluginManifest
+from bandos_sim.fixtures import load_fixture
 
 
 class MenuPlugin:
@@ -20,11 +22,13 @@ class MenuPlugin:
 
 class MenuTests(unittest.TestCase):
     def test_goggles_three_display_and_radio_are_visible(self):
-        sim = Simulator({"device": {"model_code": "ZV902"}})
+        fixture = Path(__file__).resolve().parents[1] / "bandos_sim/fixtures/zv902-comparison.json"
+        sim = Simulator(load_fixture(fixture))
         entries = {item["id"] for item in sim.menus.view()["items"]}
         self.assertIn("display", entries)
         self.assertIn("radio", entries)
         self.assertEqual(sim.menus.navigate("radio")["path"], ["home", "radio"])
+        self.assertEqual(sim.menus.view()["detail"]["source"], "simulated")
         self.assertEqual(sim.menus.back()["path"], ["home"])
 
     def test_integra_hides_unavailable_radio(self):

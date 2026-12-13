@@ -1,6 +1,7 @@
 """Model profiles keep shared APIs separate from model-specific backends."""
 
 from dataclasses import dataclass
+import re
 
 
 @dataclass(frozen=True)
@@ -26,7 +27,5 @@ def profile_for_code(code: str) -> ModelProfile | None:
 
 
 def profile_for_identity(identity: str) -> ModelProfile | None:
-    for code, profile in PROFILES.items():
-        if f"E3T {code}" in identity.upper():
-            return profile
-    return None
+    match = re.search(r"\bE3T\s+(ZV\d{3})\b", identity, re.IGNORECASE)
+    return profile_for_code(match.group(1)) if match else None
