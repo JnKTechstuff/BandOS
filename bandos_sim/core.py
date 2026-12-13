@@ -63,6 +63,7 @@ class Simulator:
             "telemetry.read",
             "clock.advance",
             "events.read",
+            "schema.read",
             "snapshot.create",
             "simulator.reset",
         ]
