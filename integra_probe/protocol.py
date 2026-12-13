@@ -34,11 +34,11 @@ def parse_identity(raw: str | bytes) -> IntegraIdentity:
         text = raw.decode("utf-8", errors="replace")
     else:
         text = raw
-    text = text.strip("\\x00\\r\\n ")
-    match = re.search(r"\\bE3T\\s+(ZV\\d{3})\\b", text, re.IGNORECASE)
+    text = text.strip("\x00\r\n ")
+    match = re.search(r"\bE3T\s+(ZV\d{3})\b", text, re.IGNORECASE)
     code = match.group(1).upper() if match else None
     firmware = None
-    version = re.search(r"(?:fw|firmware|ver(?:sion)?)\\s*[:=]?\\s*([0-9.]+)", text, re.I)
+    version = re.search(r"(?:fw|firmware|ver(?:sion)?)\s*[:=]?\s*([0-9.]+)", text, re.I)
     if version:
         firmware = version.group(1)
     return IntegraIdentity(raw=text, model_code=code, firmware_hint=firmware)
