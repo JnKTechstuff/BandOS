@@ -1,27 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" role="img" aria-labelledby="title desc">
   <title id="title">BandOS logo</title>
   <desc id="desc">A flat silhouette of an abandoned building with a radio antenna and signal arcs, followed by the BandOS wordmark.</desc>
-  <rect width="900" height="360" rx="28" fill="#f7f4ec"/>
+  <rect width="900" height="360" rx="28" fill="#f8fbff"/>
 
-  <!-- broadcast arcs -->
-  <path d="M112 112a105 105 0 0 1 210 0" fill="none" stroke="#2f7774" stroke-width="18"/>
-  <path d="M140 112a77 77 0 0 1 154 0" fill="none" stroke="#e66c2c" stroke-width="18"/>
-  <path d="M168 112a49 49 0 0 1 98 0" fill="none" stroke="#2f7774" stroke-width="18"/>
+  <!-- radio bands -->
+  <path d="M112 112a105 105 0 0 1 210 0" fill="none" stroke="#1455e6" stroke-width="18"/>
+  <path d="M140 112a77 77 0 0 1 154 0" fill="none" stroke="#74b8f2" stroke-width="18"/>
+  <path d="M168 112a49 49 0 0 1 98 0" fill="none" stroke="#1455e6" stroke-width="18"/>
 
-  <!-- antenna -->
-  <path d="M217 112 177 247h80L217 112Z" fill="#20282a"/>
-  <path d="m190 205 54-46m-64 70 73-63m-45 40 42-36M199 178h37m-44 30h53" fill="none" stroke="#f7f4ec" stroke-width="7"/>
-  <circle cx="217" cy="108" r="12" fill="#20282a"/>
+  <!-- antenna tower -->
+  <path d="M217 112 177 247h80L217 112Z" fill="#0b285d"/>
+  <path d="m190 205 54-46m-64 70 73-63m-45 40 42-36M199 178h37m-44 30h53" fill="none" stroke="#f8fbff" stroke-width="7"/>
+  <circle cx="217" cy="108" r="12" fill="#0b285d"/>
 
-  <!-- ruined building -->
-  <path d="M72 258v-61l38-18 23 12 29-19 36 12 24-23 47 14 28-20 36 11 24-17 36 12v97H72Z" fill="#20282a"/>
-  <path d="M84 258v-48l42-12 20 10 27-17 32 12 23-19 46 14 26-17 29 10 27-13 24 9v71H84Z" fill="#d8b77d"/>
-  <path d="M108 227h24v31h-24zm57-8h24v39h-24zm57-10h24v49h-24zm58 6h24v43h-24zm55-9h24v52h-24z" fill="#20282a"/>
-  <path d="M76 258h291" stroke="#20282a" stroke-width="12" stroke-linecap="round"/>
-  <path d="M91 250c10-14 16-14 26 0m195 0c10-14 16-14 26 0" fill="none" stroke="#2f7774" stroke-width="8" stroke-linecap="round"/>
+  <!-- abandoned building -->
+  <path d="M72 258v-61l38-18 23 12 29-19 36 12 24-23 47 14 28-20 36 11 24-17 36 12v97H72Z" fill="#0b285d"/>
+  <path d="M84 258v-48l42-12 20 10 27-17 32 12 23-19 46 14 26-17 29 10 27-13 24 9v71H84Z" fill="#74b8f2"/>
+  <path d="M108 227h24v31h-24zm57-8h24v39h-24zm57-10h24v49h-24zm58 6h24v43h-24zm55-9h24v52h-24z" fill="#0b285d"/>
+  <path d="M76 258h291" stroke="#0b285d" stroke-width="12" stroke-linecap="round"/>
+  <path d="M91 250c10-14 16-14 26 0m195 0c10-14 16-14 26 0" fill="none" stroke="#1455e6" stroke-width="8" stroke-linecap="round"/>
+  <path d="M118 258h58l-29-12zm205 0h50l-25-12z" fill="#f1c45b"/>
 
   <!-- wordmark -->
-  <text x="410" y="218" fill="#20282a" font-family="Arial,Helvetica,sans-serif" font-size="86" font-weight="700" letter-spacing="1">BandOS</text>
-  <path d="M416 246h365" stroke="#e66c2c" stroke-width="8" stroke-linecap="round"/>
-  <text x="418" y="282" fill="#5b6969" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700" letter-spacing="4">OPEN GOGGLES RUNTIME</text>
+  <text x="410" y="218" fill="#0b285d" font-family="Arial,Helvetica,sans-serif" font-size="86" font-weight="700" letter-spacing="1">Band</text><text x="650" y="218" fill="#1455e6" font-family="Arial,Helvetica,sans-serif" font-size="86" font-weight="700" letter-spacing="1">OS</text>
+  <path d="M416 246h365" stroke="#1455e6" stroke-width="8" stroke-linecap="round"/>
+  <text x="418" y="282" fill="#4d6c98" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700" letter-spacing="4">OPEN GOGGLES RUNTIME</text>
 </svg>
