@@ -1,0 +1,10 @@
+{
+  "device": {
+    "model_code": "ZV900",
+    "identity": "E3T ZV900 COMPARISON",
+    "firmware": "comparison",
+    "connected": true,
+    "virtual_flight": false
+  },
+  "capabilities": ["display.bridge", "identity.read"]
+}
