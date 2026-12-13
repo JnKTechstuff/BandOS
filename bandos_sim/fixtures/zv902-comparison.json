@@ -1,0 +1,10 @@
+{
+  "device": {
+    "model_code": "ZV902",
+    "identity": "E3T ZV902 COMPARISON",
+    "firmware": "comparison",
+    "connected": true,
+    "virtual_flight": false
+  },
+  "capabilities": ["display.receiver", "service.adb.comparison"]
+}
