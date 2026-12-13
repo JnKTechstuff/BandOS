@@ -49,10 +49,6 @@ BandOS is in concept definition, research, and proof-of-concept planning. Early 
 
 Hardware modification, firmware hooks, analog reception, and experimental integrations are expected to be device- and firmware-specific. Use only hardware and software you own, follow applicable laws and radio regulations, and keep safety-critical stock warnings visible.
 
-## Documentation
-
-- [`_internal/AI_PROJECT_GUIDANCE.md`](AI_PROJECT_GUIDANCE.md) — engineering guidance and implementation context for coding agents.
-
 ## Name and visual identity
 
 The BandOS mark combines a simplified abandoned-building silhouette with a radio-band signal accent. It is intentionally flat and geometric rather than styled like an AI product.
