@@ -71,7 +71,7 @@ Please document exact hardware and firmware assumptions and avoid unverified com
 
 ## License
 
-Project licensing is still being evaluated. Do not assume that BandOS grants permission to redistribute proprietary DJI software, firmware, assets, or keys.
+BandOS is released under the [MIT License](LICENSE). This license applies only to BandOS-owned code and does not grant permission to redistribute DJI software, firmware, assets, keys, or other proprietary materials.
 
 
 ## Independence
