@@ -26,6 +26,8 @@ The name combines *bandos*—abandoned buildings—with radio bands.
 - Rust, Lua, and JavaScript/TypeScript plugin support
 - Safe mode, rollback, and recovery paths
 - Latency-conscious native video and radio paths
+- Hardware-free simulator for plugin development and CI
+- Local JSON control API for deterministic test automation
 
 ## Supported hardware
 
@@ -42,15 +44,16 @@ Support is declared per exact model, firmware/build, backend, and verified capab
 
 ## Status
 
-BandOS is in concept definition, research, and proof-of-concept planning. Initial development is focused on read-only Integra research, compatibility mapping, recovery, and a simulator that can support future goggles without claiming unverified hardware support.
+BandOS is in concept definition, research, and proof-of-concept development. The hardware-free simulator, plugin API foundation, deterministic fixtures, and local control surface are now available for early development. Integra hardware work remains read-only until the device is available for validation.
 
 ## Roadmap
 
 - [ ] Map the Integra hardware and firmware safely
 - [ ] Establish an Integra recovery and validation workflow
 - [ ] Define the portable capability schema
-- [ ] Build the desktop simulator
-- [ ] Add plugin hosts and example plugins
+- [x] Build the initial hardware-free simulator
+- [x] Add the first plugin API and example plugin
+- [ ] Expand cross-platform packaging and optional desktop GUI
 - [ ] Prototype Integra display, telemetry, and receive-only radio paths
 - [ ] Validate other goggles when hardware becomes available
 
