@@ -95,6 +95,35 @@ class Simulator:
         self.emit_event("clock.advanced", {"milliseconds": milliseconds})
         return self._now_ms
 
+    def simulate(self, field: str, value: Any) -> dict[str, Any]:
+        """Apply one validated synthetic input and emit its state change."""
+        fields = {
+            "device.connected": (bool, None, None),
+            "device.virtual_flight": (bool, None, None),
+            "telemetry.battery_percent": (int, 0, 100),
+            "telemetry.temperature_c": ((int, float), -40, 125),
+            "radio.signal": (int, -120, 0),
+            "radio.channel": (int, 1, 99),
+            "display.last_frame_bytes": (int, 0, 56_000),
+        }
+        if field not in fields:
+            raise ValueError("synthetic field is not allowed")
+        expected, minimum, maximum = fields[field]
+        if not isinstance(value, expected) or isinstance(value, bool) and expected is not bool:
+            raise ValueError("invalid synthetic value type")
+        if minimum is not None and not minimum <= value <= maximum:
+            raise ValueError("synthetic value is out of range")
+        group, name = field.split(".")
+        if group not in self._state:
+            raise ValueError("fixture does not provide this state group")
+        if field == "device.virtual_flight" and value and not self._state["device"].get("connected"):
+            raise ValueError("cannot enter Virtual Flight while disconnected")
+        self._state[group][name] = value
+        if field == "device.connected" and not value:
+            self._state["device"]["virtual_flight"] = False
+        self.emit_event("state.changed", {"field": field, "value": value})
+        return self.state_dict()
+
     def emit_event(self, event_type: str, payload: dict[str, Any], source: str = "simulator") -> None:
         self._sequence += 1
         event = Event(self._sequence, self._now_ms, event_type, deepcopy(payload), source)

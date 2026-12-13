@@ -15,6 +15,7 @@ def api_schema() -> dict:
             "emit_event": {"args": {"event_type": "string", "payload": "object"}},
             "navigate": {"args": {"item_id": "string"}},
             "back": {"args": {}},
+            "simulate": {"args": {"field": "allowlisted state field", "value": "validated scalar"}},
         },
         "security": {
             "loopback_by_default": True,

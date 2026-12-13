@@ -19,6 +19,7 @@ ALLOWED_COMMANDS = {
     "menu",
     "navigate",
     "back",
+    "simulate",
 }
 
 
@@ -39,6 +40,8 @@ class SimulatorService:
             return self.simulator.menus.navigate(str(args["item_id"]))
         if command == "back":
             return self.simulator.menus.back()
+        if command == "simulate":
+            return {"state": self.simulator.simulate(str(args["field"]), args["value"])}
         if command == "state":
             return {"state": self.simulator.state_dict()}
         if command == "capabilities":

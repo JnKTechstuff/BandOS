@@ -52,6 +52,16 @@ class MenuTests(unittest.TestCase):
         self.assertEqual(service.execute("navigate", {"item_id": "device"})["title"], "Device")
         self.assertEqual(service.execute("back")["title"], "BandOS")
 
+    def test_synthetic_input_updates_menu_and_refuses_unsafe_values(self):
+        service = SimulatorService(Simulator())
+        service.execute("simulate", {"field": "telemetry.battery_percent", "value": 43})
+        service.execute("navigate", {"item_id": "telemetry"})
+        self.assertEqual(service.execute("menu")["detail"]["battery_percent"], 43)
+        with self.assertRaises(ValueError):
+            service.execute("simulate", {"field": "telemetry.battery_percent", "value": 101})
+        with self.assertRaises(ValueError):
+            service.execute("simulate", {"field": "device.model_code", "value": "ZV902"})
+
 
 if __name__ == "__main__":
     unittest.main()
