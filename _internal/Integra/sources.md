@@ -41,3 +41,17 @@ _Last reviewed: 2026-12-13_
 - Medium: absence of a public ZV901 root or analog implementation after public GitHub and indexed community searches.
 - Low: Integra internal radio, SoC, boot chain, and analog capability before inspecting the user's actual unit.
 - Rejected as design input: isolated conflicting review snippets without reproducible evidence.
+
+## Comparative root references
+
+- fpv-wtf/margerine — https://github.com/fpv-wtf/margerine
+  - Historical root/ADB-enabler project for older DJI FPV Goggles V1/V2, useful as background for the older family but not an Integra route.
+
+- LAP87/OpenDJI ZV900 recon — https://github.com/LAP87/OpenDJI/blob/main/findings/root-and-security/zv900-goggles2-recon.md
+  - Documents the Goggles 2/ZV900 SSID-injection research lead, firmware-specific behavior, and the distinction between temporary root and persistent modification.
+
+- LAP87/OpenDJI findings index — https://github.com/LAP87/OpenDJI/blob/main/findings/README.md
+  - Tracks ZV900 firmware research, root targets, and the separate ZV300/ZV902 research lines.
+
+- unRealityWorks/OpenG2 — https://github.com/unRealityWorks/OpenG2
+  - ZV900-only root and USB/ADB composition research; useful for comparing model-gated behavior, not for direct reuse on ZV901.
