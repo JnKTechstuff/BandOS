@@ -1,0 +1,41 @@
+import unittest
+
+from bandos_sim.control import SimulatorService
+from bandos_sim.core import Simulator
+from bandos_sim.examples.heartbeat_plugin import HeartbeatPlugin
+
+
+class SimulatorTests(unittest.TestCase):
+    def test_deterministic_state_and_reset(self):
+        sim = Simulator()
+        sim.advance(1000)
+        self.assertEqual(sim.snapshot().now_ms, 1000)
+        sim.reset()
+        self.assertEqual(sim.snapshot().now_ms, 0)
+        self.assertEqual(sim.state_dict()["device"]["model_code"], "ZV901")
+
+    def test_plugin_lifecycle_and_events(self):
+        sim = Simulator()
+        sim.register(HeartbeatPlugin())
+        sim.advance(250)
+        event_types = [event["event_type"] for event in sim.events()]
+        self.assertIn("plugin.loaded", event_types)
+        self.assertIn("heartbeat", event_types)
+
+
+class ControlTests(unittest.TestCase):
+    def test_allowlisted_commands(self):
+        service = SimulatorService(Simulator())
+        self.assertIn("ZV901", service.execute("state")["state"]["device"]["model_code"])
+        with self.assertRaises(ValueError):
+            service.execute("run_shell")
+
+    def test_event_injection(self):
+        service = SimulatorService(Simulator())
+        service.execute("emit_event", {"event_type": "test.signal", "payload": {"value": 7}})
+        events = service.execute("events")["events"]
+        self.assertEqual(events[-1]["event_type"], "test.signal")
+
+
+if __name__ == "__main__":
+    unittest.main()
