@@ -35,7 +35,8 @@ BandOS includes a hardware-free simulator with deterministic fixtures, a plugin 
 
 Run the packaged BandOS Simulator app to open its menu. From source, the single
 command `python -m bandos_sim.cli` does the same with Python 3.10 or newer; no
-extra runtime packages are needed. See the [simulator guide](bandos_sim/README.md).
+extra runtime packages are needed. Load a plugin with `--plugin path/to/plugin.py`.
+See the [simulator guide](bandos_sim/README.md).
 
 ## Supported hardware
 

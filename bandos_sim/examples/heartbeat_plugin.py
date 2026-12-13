@@ -20,3 +20,7 @@ class HeartbeatPlugin:
 
     def on_unload(self, context: PluginContext) -> None:
         context.emit("plugin.unloaded", {"plugin_id": self.manifest.plugin_id})
+
+
+def create_plugin() -> HeartbeatPlugin:
+    return HeartbeatPlugin()

@@ -22,6 +22,15 @@ From a source checkout with Python 3.10 or newer, run:
 
     python -m bandos_sim.cli
 
+Try the included plugin with either the app or the source command:
+
+    python -m bandos_sim.cli --plugin bandos_sim/examples/heartbeat_plugin.py
+
+In the packaged app, pass the same `--plugin` option and a path to your plugin.
+The plugin is a Python file defining `create_plugin()`; it can use the bundled
+`bandos_sim.plugin_api` without installing a separate SDK. Only load plugin
+files you trust, since they are executable Python code.
+
 Print the simulated state for scripts:
 
     python -m bandos_sim.cli --dump

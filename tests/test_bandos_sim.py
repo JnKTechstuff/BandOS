@@ -1,5 +1,7 @@
 import unittest
+from pathlib import Path
 
+from bandos_sim.cli import load_plugin
 from bandos_sim.control import SimulatorService
 from bandos_sim.core import Simulator
 from bandos_sim.schema import SCHEMA_VERSION
@@ -7,6 +9,13 @@ from bandos_sim.examples.heartbeat_plugin import HeartbeatPlugin
 
 
 class SimulatorTests(unittest.TestCase):
+    def test_example_plugin_loads_from_file(self):
+        path = Path(__file__).resolve().parents[1] / "bandos_sim/examples/heartbeat_plugin.py"
+        sim = Simulator()
+        sim.register(load_plugin(str(path)))
+        sim.advance(250)
+        self.assertIn("heartbeat", [event["event_type"] for event in sim.events()])
+
     def test_deterministic_state_and_reset(self):
         sim = Simulator()
         sim.advance(1000)
