@@ -1,0 +1,24 @@
+{
+  "schema_version": "1",
+  "transport": "localhost-json",
+  "default_bind": "127.0.0.1",
+  "read_endpoints": [
+    "/state",
+    "/capabilities",
+    "/plugins",
+    "/events",
+    "/snapshot",
+    "/schema"
+  ],
+  "commands": {
+    "reset": {"args": {}},
+    "advance": {"args": {"milliseconds": "integer 0..86400000"}},
+    "emit_event": {"args": {"event_type": "string", "payload": "object"}}
+  },
+  "security": {
+    "loopback_by_default": true,
+    "arbitrary_shell": false,
+    "arbitrary_filesystem": false,
+    "usb_access": false
+  }
+}
