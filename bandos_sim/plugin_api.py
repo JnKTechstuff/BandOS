@@ -26,6 +26,12 @@ class PluginContext:
     def read_state(self) -> dict[str, Any]:
         return self.simulator.state_dict()
 
+    def add_menu_page(self, item_id: str, label: str, parent: str = "plugins",
+                      capability: str | None = None) -> None:
+        from .menus import MenuItem
+        self.simulator.menus.add(MenuItem(item_id, label, capability=capability,
+                                          parent=parent, owner=self.plugin_id))
+
 
 class Plugin(Protocol):
     manifest: PluginManifest

@@ -5,6 +5,8 @@ from dataclasses import asdict, dataclass
 from typing import Any
 
 from .plugin_api import Event, Plugin, PluginContext
+from .menus import MenuController
+from .model_profiles import profile_for_code
 
 
 @dataclass(frozen=True)
@@ -22,6 +24,7 @@ class Simulator:
         self._sequence = 0
         self._events: list[Event] = []
         self._plugins: dict[str, tuple[Plugin, PluginContext]] = {}
+        self.menus = MenuController(self)
 
     @staticmethod
     def default_fixture() -> dict[str, Any]:
@@ -55,7 +58,7 @@ class Simulator:
         return deepcopy(self._state)
 
     def capabilities(self) -> list[str]:
-        return [
+        common = [
             "device.identity.read",
             "device.connection.simulate",
             "display.frame.simulate",
@@ -66,7 +69,11 @@ class Simulator:
             "schema.read",
             "snapshot.create",
             "simulator.reset",
+            "menu.read",
+            "menu.navigate",
         ]
+        profile = profile_for_code(str(self._state.get("device", {}).get("model_code", "")))
+        return sorted(set(common) | set(profile.known_capabilities if profile else ()))
 
     def snapshot(self) -> SimulatorSnapshot:
         return SimulatorSnapshot(self._now_ms, self.state_dict(), len(self._events))
@@ -76,7 +83,9 @@ class Simulator:
         self._now_ms = 0
         self._sequence = 0
         self._events.clear()
+        self.menus.reset()
         for plugin, context in self._plugins.values():
+            self.menus.remove_owner(context.plugin_id)
             plugin.on_load(context)
 
     def advance(self, milliseconds: int) -> int:
@@ -102,11 +111,17 @@ class Simulator:
             raise ValueError(f"plugin already registered: {plugin_id}")
         context = PluginContext(self, plugin_id)
         self._plugins[plugin_id] = (plugin, context)
-        plugin.on_load(context)
+        try:
+            plugin.on_load(context)
+        except Exception:
+            self.menus.remove_owner(plugin_id)
+            del self._plugins[plugin_id]
+            raise
 
     def unregister(self, plugin_id: str) -> None:
         plugin, context = self._plugins.pop(plugin_id)
         plugin.on_unload(context)
+        self.menus.remove_owner(plugin_id)
 
     def loaded_plugins(self) -> list[dict[str, Any]]:
         return [asdict(plugin.manifest) for plugin, _ in self._plugins.values()]

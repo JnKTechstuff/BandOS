@@ -16,6 +16,9 @@ ALLOWED_COMMANDS = {
     "advance",
     "emit_event",
     "schema",
+    "menu",
+    "navigate",
+    "back",
 }
 
 
@@ -30,6 +33,12 @@ class SimulatorService:
         if command == "schema":
             from .schema import api_schema
             return api_schema()
+        if command == "menu":
+            return self.simulator.menus.view()
+        if command == "navigate":
+            return self.simulator.menus.navigate(str(args["item_id"]))
+        if command == "back":
+            return self.simulator.menus.back()
         if command == "state":
             return {"state": self.simulator.state_dict()}
         if command == "capabilities":
@@ -67,6 +76,15 @@ def make_handler(service: SimulatorService):
             self.wfile.write(data)
 
         def do_GET(self) -> None:
+            if self.path == "/ui":
+                from .web_ui import PAGE
+                data = PAGE.encode("utf-8")
+                self.send_response(200)
+                self.send_header("Content-Type", "text/html; charset=utf-8")
+                self.send_header("Content-Length", str(len(data)))
+                self.end_headers()
+                self.wfile.write(data)
+                return
             command = self.path.strip("/") or "state"
             try:
                 self._reply(200, service.execute(command))
