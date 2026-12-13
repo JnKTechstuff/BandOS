@@ -1,28 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" role="img" aria-labelledby="title desc">
   <title id="title">BandOS logo</title>
-  <desc id="desc">A flat silhouette of an abandoned building with a radio antenna and signal arcs, followed by the BandOS wordmark.</desc>
-  <rect width="900" height="360" rx="28" fill="#f8fbff"/>
-
-  <!-- radio bands -->
-  <path d="M112 112a105 105 0 0 1 210 0" fill="none" stroke="#1455e6" stroke-width="18"/>
-  <path d="M140 112a77 77 0 0 1 154 0" fill="none" stroke="#74b8f2" stroke-width="18"/>
-  <path d="M168 112a49 49 0 0 1 98 0" fill="none" stroke="#1455e6" stroke-width="18"/>
-
-  <!-- antenna tower -->
-  <path d="M217 112 177 247h80L217 112Z" fill="#0b285d"/>
-  <path d="m190 205 54-46m-64 70 73-63m-45 40 42-36M199 178h37m-44 30h53" fill="none" stroke="#f8fbff" stroke-width="7"/>
-  <circle cx="217" cy="108" r="12" fill="#0b285d"/>
-
-  <!-- abandoned building -->
-  <path d="M72 258v-61l38-18 23 12 29-19 36 12 24-23 47 14 28-20 36 11 24-17 36 12v97H72Z" fill="#0b285d"/>
-  <path d="M84 258v-48l42-12 20 10 27-17 32 12 23-19 46 14 26-17 29 10 27-13 24 9v71H84Z" fill="#74b8f2"/>
-  <path d="M108 227h24v31h-24zm57-8h24v39h-24zm57-10h24v49h-24zm58 6h24v43h-24zm55-9h24v52h-24z" fill="#0b285d"/>
-  <path d="M76 258h291" stroke="#0b285d" stroke-width="12" stroke-linecap="round"/>
-  <path d="M91 250c10-14 16-14 26 0m195 0c10-14 16-14 26 0" fill="none" stroke="#1455e6" stroke-width="8" stroke-linecap="round"/>
-  <path d="M118 258h58l-29-12zm205 0h50l-25-12z" fill="#f1c45b"/>
-
-  <!-- wordmark -->
-  <text x="410" y="218" fill="#0b285d" font-family="Arial,Helvetica,sans-serif" font-size="86" font-weight="700" letter-spacing="1">Band</text><text x="650" y="218" fill="#1455e6" font-family="Arial,Helvetica,sans-serif" font-size="86" font-weight="700" letter-spacing="1">OS</text>
-  <path d="M416 246h365" stroke="#1455e6" stroke-width="8" stroke-linecap="round"/>
-  <text x="418" y="282" fill="#4d6c98" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700" letter-spacing="4">OPEN GOGGLES RUNTIME</text>
+  <desc id="desc">A flat silhouette of an abandoned factory with a broken radio tower and signal arcs, followed by the BandOS wordmark.</desc>
+  <rect width="900" height="420" rx="28" fill="#ffffff"/>
+  <path d="M600 95a115 115 0 0 1 230 0" fill="none" stroke="#a8d7ff" stroke-width="18"/>
+  <path d="M630 95a85 85 0 0 1 170 0" fill="none" stroke="#4d7ea8" stroke-width="18"/>
+  <path d="M660 95a55 55 0 0 1 110 0" fill="none" stroke="#1769ff" stroke-width="18"/>
+  <path d="m690 96-26 190h76L712 96Z" fill="#09264f"/>
+  <path d="m673 235 63-55m-70 90 83-70m-61 47 55-47M674 207h45m-50 31h62" fill="none" stroke="#ffffff" stroke-width="8"/>
+  <path d="M707 104 731 61m-18 48 37-33m-34 43 42-18" fill="none" stroke="#09264f" stroke-width="10" stroke-linecap="round"/>
+  <path d="M748 169c10 26 4 53 28 73 15 13 25 21 23 45m-23-45 17 6m-17-6-7 16" fill="none" stroke="#09264f" stroke-width="7" stroke-linecap="round"/>
+  <path d="M70 290v-78l73-28 34 15 62-34 77 31 58-26 83 30 35-20 70 25v85H70Z" fill="#09264f"/>
+  <path d="M88 290v-55l59-22 31 14 62-32 70 28 59-25 76 28 34-19 64 23v60H88Z" fill="#6e9fc7"/>
+  <path d="M104 290h33v-77l-30 12zm75 0h31v-56h-31zm75-40h31v40h-31zm62-6h31v46h-31zm63 7h31v39h-31z" fill="#09264f"/>
+  <path d="m143 192 62 30 61-32 77 29 58-25 83 30" fill="none" stroke="#09264f" stroke-width="10"/>
+  <path d="M76 290h700" stroke="#09264f" stroke-width="14" stroke-linecap="round"/>
+  <path d="M105 290c14-18 23-18 37 0m578 0c14-18 23-18 37 0" fill="none" stroke="#1769ff" stroke-width="9" stroke-linecap="round"/>
+  <text x="210" y="375" fill="#09264f" font-family="Arial,Helvetica,sans-serif" font-size="82" font-weight="700" letter-spacing="1">Band</text><text x="470" y="375" fill="#1769ff" font-family="Arial,Helvetica,sans-serif" font-size="82" font-weight="700" letter-spacing="1">OS</text>
 </svg>
