@@ -1,0 +1,20 @@
+[package]
+name = "bandos"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "BandOS desktop application"
+
+[dependencies]
+eframe = { version = "0.33.3", default-features = false, features = ["default_fonts", "glow", "x11", "wayland"] }
+image = { version = "0.25", default-features = false, features = ["jpeg", "png"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+ureq = { version = "2.12", default-features = false, features = ["json", "native-tls", "proxy-from-env"] }
+rfd = { version = "0.15", default-features = false, features = ["xdg-portal", "async-std"] }
+rhai = { version = "1.22", features = ["sync"] }
+
+[profile.release]
+opt-level = "s"
+lto = "thin"
+strip = true

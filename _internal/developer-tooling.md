@@ -1,48 +1,43 @@
 # Developer tooling and release preparation
 
-## Current recommendation
+## Current architecture
 
-Keep the simulator core as a standard-library Python package and make the localhost JSON contract the language-neutral integration point. This gives Python, Rust, JavaScript/TypeScript, Lua, and other tooling a common surface without forcing one plugin language.
+The shipped BandOS app is Rust (`app/`). It owns desktop navigation, host-side
+USB discovery, local settings, the GitHub plugin catalog, and the everyday
+simulator. Rhai scripts provide the first bundled plugin path without a Python
+runtime. The earlier Python simulator remains a research reference.
 
-## CLI first
+## Developer access
 
-The CLI is the most portable developer surface and the easiest one for CI and AI agents to drive. It should remain complete even if the optional GUI is not installed.
+Keep machine-readable simulator state and deterministic event flows available
+to local automation as the Rust app matures. Do not expose arbitrary device,
+shell, or filesystem control through that surface.
 
-## Optional desktop GUI
+## Desktop experience
 
-Once the simulator API and event schema stabilize, add a thin desktop GUI rather than duplicating simulator logic. A GUI should call the same local API as agents and tests.
-
-Potential implementation choices:
-
-- Tauri: small cross-platform shell with a web UI and a native sidecar;
-- Qt/PySide: mature desktop widgets and broad OS support, at the cost of a larger runtime;
-- browser UI: simplest development path when the local API is running, with no installer needed.
-
-Do not make the GUI a prerequisite for plugin development.
+Use the approved BandOS logo and a restrained workshop aesthetic: clear device
+state, useful actions, and no false success state for unverified hardware.
+Keep the end-user app a single downloadable package per operating system.
 
 ## Packaging
 
-Near-term:
-
-- publish the Python package and CLI through a normal build pipeline;
-- provide source distribution and platform-specific standalone bundles later;
-- keep optional dependencies out of the core;
-- publish checksums and a software bill of materials for releases;
-- test Windows, macOS, and Linux in CI.
+Build and test the Rust app on Windows, macOS, and Linux. Keep bundled assets
+and dependency versions pinned through Cargo.lock. Publish checksums alongside
+release packages when the packaging workflow is ready.
 
 ## Plugin distribution
 
-Start with local plugins and explicit manifests. Later, add a registry format containing:
+The GitHub catalog searches for the `bandos-plugin` topic and reads a root
+`bandos-plugin.json`. The manifest includes:
 
-- plugin ID and semantic version;
-- simulator API version;
-- supported capabilities;
-- license and attribution;
-- supported platforms;
-- declared permissions;
-- test status.
+- name and semantic version;
+- entrypoint path;
+- simulator model codes and capabilities;
+- optional GitHub rating issue.
 
-Never load executable plugin code merely because it appears in a remote registry. Installation must be explicit and permission-aware.
+Never load executable plugin code merely because it appears in search results.
+Installation is an explicit user action. Treat ratings as community signals,
+not trust or compatibility verification.
 
 ## AI-agent workflow
 

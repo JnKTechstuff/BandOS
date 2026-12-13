@@ -1,4 +1,4 @@
-name: Build simulator apps
+name: Build BandOS Rust desktop app
 
 on:
   workflow_dispatch:
@@ -12,31 +12,52 @@ jobs:
         include:
           - runner: ubuntu-latest
             platform: linux
-            executable: BandOS-Simulator
+            executable: bandos
+            package: BandOS-linux.tar.gz
           - runner: windows-latest
             platform: windows
-            executable: BandOS-Simulator.exe
+            executable: bandos.exe
+            package: BandOS.exe
           - runner: macos-latest
             platform: macos
-            executable: BandOS-Simulator
+            executable: bandos
+            package: BandOS-macos.zip
     runs-on: ${{ matrix.runner }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
+      - uses: dtolnay/rust-toolchain@stable
       - name: Test
-        run: python -m unittest discover -s tests -q
-      - name: Install packager
-        run: python -m pip install pyinstaller==6.11.1
+        run: cargo test --locked --manifest-path app/Cargo.toml
       - name: Build standalone app
-        run: python -m PyInstaller --clean --noconfirm --onefile --name BandOS-Simulator launch_simulator.py
-      - name: Smoke test bundled app
-        run: ./dist/${{ matrix.executable }} --dump
-      - name: Smoke test bundled plugin loading
-        run: ./dist/${{ matrix.executable }} --dump --plugin bandos_sim/examples/heartbeat_plugin.py
+        run: cargo build --release --locked --manifest-path app/Cargo.toml
+      - name: Smoke test app
+        run: ./app/target/release/${{ matrix.executable }} --check
+      - name: Package Linux app
+        if: matrix.platform == 'linux'
+        run: tar -czf BandOS-linux.tar.gz -C app/target/release bandos
+      - name: Package Windows app
+        if: matrix.platform == 'windows'
+        run: Copy-Item app/target/release/bandos.exe BandOS.exe
+      - name: Package macOS app
+        if: matrix.platform == 'macos'
+        shell: bash
+        run: |
+          mkdir -p BandOS.app/Contents/MacOS
+          cp app/target/release/bandos BandOS.app/Contents/MacOS/BandOS
+          cat > BandOS.app/Contents/Info.plist <<'EOF'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>CFBundleName</key><string>BandOS</string>
+            <key>CFBundleDisplayName</key><string>BandOS</string>
+            <key>CFBundleIdentifier</key><string>dev.bandos.app</string>
+            <key>CFBundleExecutable</key><string>BandOS</string>
+            <key>CFBundlePackageType</key><string>APPL</string>
+          </dict></plist>
+          EOF
+          ditto -c -k --sequesterRsrc --keepParent BandOS.app BandOS-macos.zip
       - uses: actions/upload-artifact@v4
         with:
-          name: BandOS-Simulator-${{ matrix.platform }}
-          path: dist/${{ matrix.executable }}
+          name: BandOS-${{ matrix.platform }}
+          path: ${{ matrix.package }}
           if-no-files-found: error

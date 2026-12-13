@@ -7,36 +7,35 @@
 [![Status: concept](https://img.shields.io/badge/status-concept%20%2F%20proof--of--concept-1769ff?style=flat-square)](https://github.com/JnKTechstuff/BandOS)
 [![Platform: DJI goggles](https://img.shields.io/badge/platform-DJI%20goggles-0b285d?style=flat-square)](https://github.com/JnKTechstuff/BandOS)
 
-An open runtime and plugin platform for more capable FPV goggles.
+An independent desktop app and open plugin platform for FPV goggles.
 
 </div>
 
 ## About
 
-BandOS explores a unified, reversible runtime for DJI goggles. The goal is to preserve the stock digital experience while adding room for analog reception, external video, telemetry, custom OSDs, themes, and community plugins.
+BandOS is building a unified runtime for DJI goggles, with analog reception, external video, telemetry, custom OSDs, and community plugins as long-term goals. The project is early-stage; no on-device installer is released yet.
 
 The name combines *bandos*—abandoned buildings—with radio bands.
 
-## Features
+## Desktop app
 
-- Stock-friendly sidecar runtime
-- Receive-only analog workflows where supported
-- Capability-based plugin APIs
-- Themes, overlays, telemetry, and external video
-- Rust, Lua, and JavaScript/TypeScript plugin support
-- Safe mode, rollback, and recovery paths
-- Latency-conscious native video and radio paths
-- Hardware-free simulator for plugin development and CI
-- Local JSON control API for deterministic test automation
+- Live, read-only USB discovery for possible DJI devices
+- A built-in simulator for rapid plugin iteration
+- Local Rhai plugins that load when the app opens
+- A free, GitHub-backed plugin catalog with model filters, sorting, and community ratings
+- App settings backup and restore
+- Read-only USB report export and offline identity capture parsing
+
+The app is written in Rust. Download the build for your operating system from
+[GitHub Actions](https://github.com/JnKTechstuff/BandOS/actions/workflows/build-simulator.yml),
+or run it from source with `cargo run --manifest-path app/Cargo.toml`.
+See the [plugin publishing guide](docs/plugin-publishing.md) to list a plugin.
 
 ## Developer simulator
 
-BandOS includes a hardware-free simulator with deterministic fixtures, a plugin API, and a local JSON control surface for CI and AI-assisted development. Goggles 2, Goggles 3, N3, and Integra can be modeled as separate capability profiles without physical hardware.
-
-Run the packaged BandOS Simulator app to open its menu. From source, the single
-command `python -m bandos_sim.cli` does the same with Python 3.10 or newer; no
-extra runtime packages are needed. Load a plugin with `--plugin path/to/plugin.py`.
-See the [simulator guide](bandos_sim/README.md).
+The Rust app includes the everyday plugin simulator. The earlier
+[Python simulator](bandos_sim/README.md) remains available as a research and
+automation reference; using the desktop app does not require Python.
 
 ## Supported hardware
 
@@ -53,16 +52,16 @@ Support is declared per exact model, firmware/build, backend, and verified capab
 
 ## Status
 
-BandOS is in concept definition, research, and proof-of-concept development. The hardware-free simulator, plugin API foundation, deterministic fixtures, and local control surface are now available for early development. Integra hardware work remains read-only until the device is available for validation.
+BandOS is in research and proof-of-concept development. USB detection is a host-side hint, not proof of model or compatibility. Installation, on-device plugin management, device backup, and stock recovery will be enabled only after hardware validation.
 
 ## Roadmap
 
 - [ ] Map the Integra hardware and firmware safely
 - [ ] Establish an Integra recovery and validation workflow
 - [ ] Define the portable capability schema
-- [x] Build the initial hardware-free simulator
-- [x] Add the first plugin API and example plugin
-- [x] Add cross-platform standalone build workflow and browser-based menu
+- [x] Build a Rust desktop app with a hardware-free simulator
+- [x] Add local plugin loading and a GitHub-backed community catalog
+- [ ] Validate installation, device backup, and recovery on Integra hardware
 - [ ] Prototype Integra display, telemetry, and receive-only radio paths
 - [ ] Validate other goggles when hardware becomes available
 
