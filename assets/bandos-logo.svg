@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 220" role="img" aria-labelledby="title desc">
+  <title id="title">BandOS logo</title>
+  <desc id="desc">A flat geometric abandoned building with a radio wave accent and the BandOS wordmark.</desc>
+  <rect width="640" height="220" rx="28" fill="#10252b"/>
+  <g transform="translate(34 30)">
+    <path d="M18 158V74l42-30 42 30v84H18Z" fill="#e5b95c"/>
+    <path d="M18 74 60 44l42 30" fill="none" stroke="#f4d98b" stroke-width="10" stroke-linejoin="round"/>
+    <path d="M36 98h16v22H36zm32 0h16v22H68zm-32 36h16v24H36zm32 0h16v24H68z" fill="#10252b"/>
+    <path d="M122 116c14-22 32-22 46 0m-32 18c8-12 18-12 26 0m-12 16c3-4 6-4 9 0" fill="none" stroke="#5fc4b7" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="122" cy="116" r="6" fill="#5fc4b7"/>
+  </g>
+  <text x="226" y="132" fill="#f4f0df" font-family="Inter,Arial,sans-serif" font-size="64" font-weight="700" letter-spacing="2">BandOS</text>
+  <text x="230" y="164" fill="#9db7b4" font-family="Inter,Arial,sans-serif" font-size="16" letter-spacing="4">OPEN GOGGLES RUNTIME</text>
+</svg>
