@@ -15,6 +15,7 @@ ALLOWED_COMMANDS = {
     "reset",
     "advance",
     "emit_event",
+    "schema",
 }
 
 
@@ -26,6 +27,9 @@ class SimulatorService:
         args = args or {}
         if command not in ALLOWED_COMMANDS:
             raise ValueError("command is not allowed")
+        if command == "schema":
+            from .schema import api_schema
+            return api_schema()
         if command == "state":
             return {"state": self.simulator.state_dict()}
         if command == "capabilities":
