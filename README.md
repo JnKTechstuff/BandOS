@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/bandos-logo.svg" alt="BandOS logo" width="560">
+<img src="assets/bandos-logo.jpg" alt="BandOS logo" width="560">
 
 # BandOS
 
