@@ -33,6 +33,10 @@ The name combines *bandos*—abandoned buildings—with radio bands.
 
 BandOS includes a hardware-free simulator with deterministic fixtures, a plugin API, and a local JSON control surface for CI and AI-assisted development. Goggles 2, Goggles 3, N3, and Integra can be modeled as separate capability profiles without physical hardware.
 
+Run the packaged BandOS Simulator app to open its menu. From source, the single
+command `python -m bandos_sim.cli` does the same with Python 3.10 or newer; no
+extra runtime packages are needed. See the [simulator guide](bandos_sim/README.md).
+
 ## Supported hardware
 
 Integra is the first hardware target because it is the only supported goggles platform currently available for hands-on development and validation.
@@ -57,7 +61,7 @@ BandOS is in concept definition, research, and proof-of-concept development. The
 - [ ] Define the portable capability schema
 - [x] Build the initial hardware-free simulator
 - [x] Add the first plugin API and example plugin
-- [ ] Expand cross-platform packaging and optional desktop GUI
+- [x] Add cross-platform standalone build workflow and browser-based menu
 - [ ] Prototype Integra display, telemetry, and receive-only radio paths
 - [ ] Validate other goggles when hardware becomes available
 

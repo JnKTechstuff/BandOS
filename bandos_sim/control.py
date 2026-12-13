@@ -21,6 +21,7 @@ ALLOWED_COMMANDS = {
     "back",
     "simulate",
 }
+READ_COMMANDS = {"state", "capabilities", "plugins", "events", "snapshot", "schema", "menu"}
 
 
 class SimulatorService:
@@ -90,13 +91,22 @@ def make_handler(service: SimulatorService):
                 return
             command = self.path.strip("/") or "state"
             try:
+                if command not in READ_COMMANDS:
+                    raise ValueError("GET is read-only")
                 self._reply(200, service.execute(command))
             except (KeyError, TypeError, ValueError) as exc:
                 self._reply(400, {"error": str(exc)})
 
         def do_POST(self) -> None:
             try:
+                origin = self.headers.get("Origin")
+                if origin and origin != f"http://{self.headers.get('Host')}":
+                    raise ValueError("cross-origin control is not allowed")
+                if self.headers.get("Content-Type", "").split(";")[0] != "application/json":
+                    raise ValueError("JSON content type required")
                 length = int(self.headers.get("Content-Length", "0"))
+                if length < 1 or length > 65_536:
+                    raise ValueError("request size out of range")
                 body = json.loads(self.rfile.read(length) or b"{}")
                 command = body["command"]
                 result = service.execute(command, body.get("args"))
@@ -110,9 +120,17 @@ def make_handler(service: SimulatorService):
     return Handler
 
 
-def serve(simulator: Simulator, host: str = "127.0.0.1", port: int = 8765) -> None:
+def serve(simulator: Simulator, host: str = "127.0.0.1", port: int = 0,
+          open_browser: bool = False) -> None:
+    if host not in ("127.0.0.1", "localhost", "::1"):
+        raise ValueError("the simulator only binds to the local computer")
     server = ThreadingHTTPServer((host, port), make_handler(SimulatorService(simulator)))
     try:
+        url = f"http://127.0.0.1:{server.server_address[1]}/ui"
+        print(f"BandOS Simulator: {url}", flush=True)
+        if open_browser:
+            import webbrowser
+            webbrowser.open(url)
         server.serve_forever()
     finally:
         server.server_close()

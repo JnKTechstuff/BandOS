@@ -14,19 +14,27 @@ The simulator is the primary no-hardware development environment for BandOS plug
 
 ## Run locally
 
-Print the default simulated state:
+Download the standalone BandOS Simulator build for your operating system from
+the repository's build artifacts, then run it. The menu opens in your browser.
+The build bundles Python and has no runtime package installation step.
+
+From a source checkout with Python 3.10 or newer, run:
 
     python -m bandos_sim.cli
+
+Print the simulated state for scripts:
+
+    python -m bandos_sim.cli --dump
 
 Load a JSON fixture when you need a repeatable scenario:
 
     python -m bandos_sim.cli --fixture bandos_sim/fixtures/zv901-basic.json
 
-Start the localhost control service:
+For automated tests, keep the service running without opening a browser:
 
-    python -m bandos_sim.cli --serve --port 8765
+    python -m bandos_sim.cli --no-browser --port 8765
 
-Open `http://127.0.0.1:8765/ui` for the developer menu preview. The same
+The launcher prints its local URL. The same
 navigation is available to test runners through `/menu` and the `navigate` and
 `back` JSON commands. Pages are filtered by the active model's capabilities;
 plugins can add pages under Plugins with `context.add_menu_page(...)`.
