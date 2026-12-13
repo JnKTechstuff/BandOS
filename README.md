@@ -69,3 +69,8 @@ Please document exact hardware and firmware assumptions and avoid unverified com
 ## License
 
 Project licensing is still being evaluated. Do not assume that BandOS grants permission to redistribute proprietary DJI software, firmware, assets, or keys.
+
+
+## Independence
+
+BandOS is an independent, community-developed project. It is not affiliated with, sponsored by, approved by, or endorsed by DJI. DJI and its product names are trademarks of their respective owner and are referenced only to identify compatibility targets.
