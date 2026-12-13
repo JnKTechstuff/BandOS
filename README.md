@@ -29,6 +29,10 @@ The name combines *bandos*—abandoned buildings—with radio bands.
 - Hardware-free simulator for plugin development and CI
 - Local JSON control API for deterministic test automation
 
+## Developer simulator
+
+BandOS includes a hardware-free simulator with deterministic fixtures, a plugin API, and a local JSON control surface for CI and AI-assisted development. Goggles 2, Goggles 3, N3, and Integra can be modeled as separate capability profiles without physical hardware.
+
 ## Supported hardware
 
 Integra is the first hardware target because it is the only supported goggles platform currently available for hands-on development and validation.
