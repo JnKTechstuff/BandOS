@@ -2,6 +2,7 @@ import unittest
 
 from bandos_sim.control import SimulatorService
 from bandos_sim.core import Simulator
+from bandos_sim.schema import SCHEMA_VERSION
 from bandos_sim.examples.heartbeat_plugin import HeartbeatPlugin
 
 
@@ -29,6 +30,12 @@ class ControlTests(unittest.TestCase):
         self.assertIn("ZV901", service.execute("state")["state"]["device"]["model_code"])
         with self.assertRaises(ValueError):
             service.execute("run_shell")
+
+    def test_schema_is_versioned_and_safe(self):
+        service = SimulatorService(Simulator())
+        schema = service.execute("schema")
+        self.assertEqual(schema["schema_version"], SCHEMA_VERSION)
+        self.assertFalse(schema["security"]["arbitrary_shell"])
 
     def test_event_injection(self):
         service = SimulatorService(Simulator())
