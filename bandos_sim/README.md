@@ -37,6 +37,7 @@ GET endpoints:
 - /plugins
 - /events
 - /snapshot
+- /schema
 
 POST body:
 
@@ -66,3 +67,4 @@ AI agents and coding tools can use the same localhost JSON contract as CI. The r
 6. reset before the next scenario.
 
 Agent integrations should never receive arbitrary shell, filesystem, network, or USB permissions through the simulator.
+Comparison fixtures for ZV900, ZV902, and ZV300 are included under fixtures/ so plugins can test model-specific capability gating without hardware.
