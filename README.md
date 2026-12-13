@@ -29,30 +29,30 @@ The name combines *bandos*—abandoned buildings—with radio bands.
 
 ## Supported hardware
 
-Initial research targets:
+Integra is the first hardware target because it is the only supported goggles platform currently available for hands-on development and validation.
 
 | Device | Target | Status |
 | --- | --- | --- |
-| DJI Goggles 3 | ZV902 | Initial priority |
-| DJI Goggles N3 | ZV300 | Initial priority |
-| DJI Goggles 2 | ZV900 | Planned |
-| DJI Goggles Integra | ZV901 | Research target |
+| DJI Goggles Integra | ZV901 | Primary hands-on target |
+| DJI Goggles 3 | ZV902 | Future research target |
+| DJI Goggles N3 | ZV300 | Future research target |
+| DJI Goggles 2 | ZV900 | Future research target |
 
-Support is declared per exact model, firmware/build, backend, and verified capability set.
+Support is declared per exact model, firmware/build, backend, and verified capability set. The non-Integra targets are not considered hardware-validated until the project has access to the devices.
 
 ## Status
 
-BandOS is in concept definition, research, and proof-of-concept planning. There are no production releases yet.
+BandOS is in concept definition, research, and proof-of-concept planning. Initial development is focused on read-only Integra research, compatibility mapping, recovery, and a simulator that can support future goggles without claiming unverified hardware support.
 
 ## Roadmap
 
-- [ ] Portable capability schema
-- [ ] Desktop simulator
-- [ ] Plugin hosts and example plugins
-- [ ] Read-only device detection
-- [ ] Goggles 3/N3 runtime foundations
-- [ ] Receive-only analog prototype
-- [ ] Goggles 2 and Integra research
+- [ ] Map the Integra hardware and firmware safely
+- [ ] Establish an Integra recovery and validation workflow
+- [ ] Define the portable capability schema
+- [ ] Build the desktop simulator
+- [ ] Add plugin hosts and example plugins
+- [ ] Prototype Integra display, telemetry, and receive-only radio paths
+- [ ] Validate other goggles when hardware becomes available
 
 ## Safety
 
@@ -62,7 +62,7 @@ The project does not redistribute DJI firmware, proprietary libraries, signing k
 
 ## Contributing
 
-Contributions are welcome in API design, simulator work, plugin tooling, device compatibility research, latency measurement, documentation, and safety review.
+Contributions are welcome in Integra research, API design, simulator work, plugin tooling, device compatibility research, latency measurement, documentation, and safety review.
 
 Please document exact hardware and firmware assumptions and avoid unverified compatibility claims.
 
