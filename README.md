@@ -51,7 +51,7 @@ Hardware modification, firmware hooks, analog reception, and experimental integr
 
 ## Documentation
 
-- [`AI_PROJECT_GUIDANCE.md`](AI_PROJECT_GUIDANCE.md) — engineering guidance and implementation context for coding agents.
+- [`_internal/AI_PROJECT_GUIDANCE.md`](AI_PROJECT_GUIDANCE.md) — engineering guidance and implementation context for coding agents.
 
 ## Name and visual identity
 
