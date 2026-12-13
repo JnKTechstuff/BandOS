@@ -4,7 +4,7 @@ _Reviewed: 2026-12-13_
 
 ## Recommendation
 
-Use the Apache License 2.0 for BandOS-owned source code, once the project owner confirms the decision.
+The project owner selected the MIT License for BandOS-owned source code.
 
 Apache-2.0 remains permissive for commercial and closed-source use, allows modification and redistribution, and includes an explicit patent grant. That is useful for a hardware-adjacent platform intended to attract vendors, plugin authors, and commercial adopters.
 
@@ -27,3 +27,7 @@ MIT is also a strong option when the absolute shortest and simplest license is t
 Apache-2.0 BandOS code can be used by permissive, proprietary, and most open-source plugin projects. Copyleft plugins can remain separate plugins; the simulator and SDK should not impose a copyleft license on plugin authors.
 
 Before the first public software release, confirm the final license with the project owner and add the complete standard license text. This document is research and planning, not legal advice.
+
+## Decision recorded
+
+MIT was selected for the project on 2026-12-13. The repository now includes the standard MIT license text. Third-party code and optional plugins must retain their own license boundaries.
