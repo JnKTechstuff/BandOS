@@ -34,16 +34,17 @@ Initial scope starts with modern E3T-based DJI goggles:
 
 | Consumer model | Internal target | Hardware family | Expected radio/backend family | Priority |
 |---|---|---|---|---:|
-| DJI Goggles 3 | `ZV902` | E3T | Sparrow2/C5 | 1 |
-| DJI Goggles N3 | `ZV300` | E3T | Sparrow2/C5 | 1 |
-| DJI Goggles 2 | `ZV900` | E3T | P1/older radio architecture | 2 |
-| DJI Goggles Integra | `ZV901` | E3T | P1/older radio architecture; verify on hardware | 3 |
+| DJI Goggles Integra | `ZV901` | E3T | P1/older radio architecture; verify on hardware | 1 |
+| DJI Goggles 3 | `ZV902` | E3T | Sparrow2/C5 | 2 |
+| DJI Goggles N3 | `ZV300` | E3T | Sparrow2/C5 | 2 |
+| DJI Goggles 2 | `ZV900` | E3T | P1/older radio architecture | 3 |
 
 Rationale:
 
-- Public OpenDJI research has experimentally established substantial commonality between G3 and N3, including the Sparrow2 radio topology and an on-device mod framework.
-- Goggles 2 and Integra are closely related ZV900/ZV901 products and already share high-level stock USB video behavior, but their low-level root/bootstrap and radio interfaces must be independently validated.
-- Integra is the largest current uncertainty because there is not yet a broadly validated public ZV901 root/bootstrap path for the latest firmware.
+- Integra is the first hands-on target because it is the only supported goggles platform currently available to the project for physical testing.
+- Integra is the largest current uncertainty because there is not yet a broadly validated public ZV901 root/bootstrap path for the latest firmware. The project will establish its own read-only research, validation, recovery, and compatibility process.
+- Public research on G3/N3 and Goggles 2 may inform portable design, but it must not be treated as Integra validation or as a substitute for testing hardware the project does not own.
+- Other goggles remain simulator/research targets until physical devices become available.
 
 Never treat the four products as interchangeable. Compatibility must be declared by exact model, firmware/build identity, backend version, and verified feature set.
 
@@ -503,16 +504,16 @@ Recommended monorepo:
 - Create sample stock-style menu, telemetry widget, and capability inspector plugins.
 - Add deterministic tests ensuring unsupported calls degrade cleanly.
 
-### Phase 2 — G3/N3 shared proof
+### Phase 2 — Integra-first hardware proof
 
-- Integrate open, legally compatible OpenDJI research rather than Visor proprietary code.
-- Bring up runtime separately on ZV902 and ZV300.
-- Run the same plugin package on both devices.
-- Demonstrate stock DJI Digital with runtime inactive and with a lightweight overlay.
-- Measure stock versus installed/inactive versus overlay latency.
-- Demonstrate safe-mode and stock-bypass recovery.
+- Begin with read-only ZV901 reconnaissance and exact firmware/build identification.
+- Establish a personally owned Integra hardware test loop with redacted reports and repeatable fixtures.
+- Research temporary execution, recovery, stock bypass, display hooks, telemetry, and radio capabilities in that order.
+- Demonstrate stock behavior before adding any persistent runtime changes.
+- Measure baseline behavior and document every result as Integra-specific.
+- Keep G3/N3 knowledge as reference material only; do not claim cross-device support.
 
-### Phase 3 — Analog mode on Sparrow2 family
+### Phase 3 — Integra analog research
 
 - Wrap verified receive-only Sparrow2 functions behind generic radio capabilities.
 - Add spectrum/RSSI diagnostic plugin.
@@ -521,7 +522,7 @@ Recommended monorepo:
 - Optimize diversity, refresh synchronization, dropout handling, and direct presentation.
 - Bench-test before any flight use.
 
-### Phase 4 — Goggles 2
+### Phase 4 — Other hardware when available
 
 - Validate public ZV900 bootstrap/root work on explicitly supported firmware.
 - Implement ZV900 display/input/video backend.
@@ -529,7 +530,7 @@ Recommended monorepo:
 - Characterize P1/radio capture safely.
 - Implement generic analog capabilities only after validation.
 
-### Phase 5 — Integra
+### Phase 5 — Broader multi-device validation
 
 - Target the user's latest Integra firmware, expected `01.10.0000`, but verify directly.
 - Start with read-only USB/firmware mapping.
@@ -595,17 +596,18 @@ Performance regressions block release. Do not accept average-only metrics that h
 
 ## 17. Known risks and unanswered questions
 
-1. No validated latest-firmware ZV901 bootstrap/root path yet.
+1. No validated latest-firmware ZV901 bootstrap/root path yet; this is the primary research problem for the initial release.
 2. Exact P1/Integra radio sample capabilities remain unverified publicly.
 3. Firmware updates may change symbols, offsets, SELinux policy, boot behavior, or USB protocols.
 4. Stock UI hooks may differ even within one model across firmware versions.
 5. Some OSD is produced upstream by an air unit/flight controller rather than the goggles; customization boundaries must be mapped.
 6. Single-radio devices may not support simultaneous DJI Digital and analog receive.
 7. Early button input may be unavailable for boot bypass, requiring watchdog and USB recovery.
-8. Native plugins cannot be fully sandboxed in-process.
-9. QuickJS-NG Android ARM64 behavior needs device validation.
-10. Overlay hooks may introduce small measurable work; performance must be tested, not assumed.
-11. Closed-source installer ecosystems and device-locked plugins are incompatible with the project's open, auditable goals.
+8. Hardware validation is limited to Integra until additional goggles become available; simulator results must be labeled separately.
+9. Native plugins cannot be fully sandboxed in-process.
+10. QuickJS-NG Android ARM64 behavior needs device validation.
+11. Overlay hooks may introduce small measurable work; performance must be tested, not assumed.
+12. Closed-source installer ecosystems and device-locked plugins are incompatible with the project's open, auditable goals.
 
 ## 18. Open-source references and prior art
 
